@@ -1066,12 +1066,12 @@ script:
           effect: "Twinkle"
 
   # Script executed during initialization
-  # Blue Twinkle if Wifi is connected, Else solid warm white
+  # Blue Twinkle if the network is connected, else solid warm white
   - id: control_leds_init_state
     then:
       - if:
           condition:
-            wifi.connected:
+            lambda: return id(wifi_id).is_connected();
           then:
             - light.turn_on:
                 brightness: 66%

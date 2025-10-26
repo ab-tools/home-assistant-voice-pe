@@ -1,0 +1,33 @@
+packages:
+  home-assistant-voice: !include home-assistant-voice.yaml
+
+esp32:
+  board: esp32-p4-evboard
+  cpu_frequency: 360MHz
+  variant: esp32p4
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    version: recommended
+    sdkconfig_options:
+      CONFIG_SPIRAM_RODATA: "y"
+      CONFIG_SPIRAM_FETCH_INSTRUCTIONS: "y"
+      CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC: "y"
+      CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y"
+
+psram:
+  mode: hex
+  speed: 200MHz
+
+wifi: !remove
+
+ethernet:
+  id: wifi_id
+  type: IP101
+  mdc_pin: GPIO31
+  mdio_pin: GPIO52
+  phy_addr: 1
+  power_pin: GPIO51
+  clk:
+    mode: CLK_EXT_IN
+    pin: GPIO50
